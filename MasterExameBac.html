@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasterExam - واجهة متجاوبة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+</head>
+    <style>
+        /* استيراد الخطوط */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+
+        /* تعريف المتغيرات لألوان وتنسيقات التصميم */
+        :root {
+            --primary: #597CEB; /* لون أزرق جذاب */
+            --primary-dark: #3753AD; /* درجة أغمق من اللون الأساسي */
+            --accent: #FF6B6B; /* لون أحمر فاقع للتأكيد */
+            --secondary: #6BFF6B; /* لون أخضر فاقع */
+            --success: #6BFF6B; /* لون النجاح */
+            --warning: #FFD166; /* لون التحذير (أصفر) */
+            --danger: #FF6B6B; /* لون الخطر (أحمر فاقع) */
+            --light: #B0C4DE; /* لون فاتح للخطوط الثانوية */
+            --dark: #1A1A2E; /* لون خلفية داكن جداً */
+            --card-bg: #22223B; /* خلفية البطاقات (أغمق قليلاً من الخلفية العامة) */
+            --card-hover: #2B2B48; /* خلفية البطاقات عند التحويم */
+            --nav-bg: #161625; /* خلفية شريط التنقل */
+            --modal-bg: rgba(26, 26, 46, 0.96); /* خلفية النافذة المنبثقة بشفافية */
+            --gradient: linear-gradient(135deg, #597CEB 0%, #FF6B6B 100%); /* تدرج لوني أساسي */
+            --gradient-accent: linear-gradient(135deg, #FF6B6B 0%, #6BFF6B 100%); /* تدرج لوني للتأكيد */
+            --gradient-card: linear-gradient(135deg, #22223B 0%, #2B2B48 100%); /* تدرج لوني للبطاقات */
+            --card-shadow: 0 8px 32px rgba(91, 140, 235, 0.15); /* ظل للبطاقات */
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); /* انتقال سلس للعناصر */
+        }
+
+        /* إعادة تعيين التنسيقات الافتراضية للمتصفح */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif; /* استخدام خط Tajawal */
+        }
+
+        /* تنسيقات جسم الصفحة */
+        body {
+            background: var(--dark); /* خلفية داكنة */
+            color: #FFFFFF; /* لون الخط أبيض */
+            min-height: 100vh; /* الحد الأدنى للارتفاع لملء الشاشة */
+            position: relative;
+            margin: 0;
+            box-shadow: none;
+            border-radius: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* حاوية المحتوى الرئيسية لتركيز العناصر */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* تنسيقات الرأس */
+        header {
+            background: var(--gradient);
+            color: #FFFFFF;
+            padding: 1.1rem 1rem 0.7rem -3rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(89, 124, 235, 0.2);
+            border-radius: 0 0 32px 32px;
+            position: relative;
+            overflow: hidden;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-direction: column;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 6px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .header-icon {
+            font-size: 2.2rem;
+            margin-left: 0.2rem;
+            margin-right: 0.2rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(255,107,107,0.3));
+            align-self: center;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+        }
+        .header-main {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+            flex: 0 0 auto;
+        }
+        .header-title-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(255,107,107,0.2);
+            letter-spacing: -1px;
+            text-align: left;
+        }
+        .header-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-top: 2px;
+            font-weight: 700;
+            color: #000000;
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+        .header-ticker {
+            margin-right: 0.5rem;
+            margin-left: 0.5rem;
+            overflow: hidden;
+            position: relative;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, #161625 0%, #22223B 100%);
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(176,196,222,0.1);
+            border: 1px solid #2B2B48;
+            padding: 0 18px;
+            width: 965px;
+            flex: none;
+        }
+        @media (max-width: 700px) {
+            .header-ticker {
+                margin-left: 1.5rem;
+                margin-right: 0.5rem;
+            }
+        }
+        .ticker-text {
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--secondary);
+            letter-spacing: 1px;
+            animation: tickerMove 12s linear infinite;
+        }
+        @keyframes tickerMove {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        @media (max-width: 700px) {
+            header {
+                padding: 0.7rem 0.5rem 0.5rem 0.5rem;
+                min-height: 60px;
+            }
+            .header-icon {
+                font-size: 1.5rem;
+                margin-right: 0.7rem;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            .header-ticker {
+                height: 28px;
+                font-size: 0.95rem;
+                padding: 0 8px;
+                margin-left: 1rem;
+            }
+            .ticker-text {
+                font-size: 0.95rem;
+            }
+        }
+        .header-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 32px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2322223B' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,138.7C1248,117,1344,75,1392,53.3L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+        }
+
+        /* تنسيقات قسم الفلاتر */
+        .filters {
+    background: var(--card-bg);
+    padding: 1.8rem 1.5rem;
+    margin: 1rem auto;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #2B2B48;
+    width: 100%;
+    max-width: 1100px;
+}
+        .filter-title {
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 1.6rem;
+        }
+        .filter-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 20px;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: auto;
+    padding-left: 10px;
+    scrollbar-width: thin;
+}
+        @media (max-width: 700px) {
+            .filter-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 20px;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: auto;
+    padding-left: 10px;
+    scrollbar-width: thin;
+}
+        }
+        .filter-group {
+    flex: 0 0 auto;
+    min-width: 250px;
+}
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--light);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #2B2B48;
+            border-radius: 18px;
+            background: #161625;
+            color: #FFFFFF;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(176,196,222,0.06);
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23597CEB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 20px center;
+            padding-left: 50px;
+        }
+        select:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.18);
+        }
+
+        /* تنسيقات شبكة البطاقات */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            padding: 0 0 1rem;
+            width: 100%;
+            margin: 0 auto;
+            overflow-y: visible;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) #22223B;
+        }
+        @media (max-width: 900px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cards-container::-webkit-scrollbar {
+            width: 8px;
+            background: #22223B;
+            border-radius: 8px;
+        }
+        .cards-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 8px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #2B2B48;
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 18px 40px #597CEB;
+            background: var(--card-hover);
+        }
+        .card-header {
+            background: var(--gradient);
+            color: #FFFFFF;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 24px 24px 0 0;
+        }
+        .subject {
+            font-weight: 900;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+        }
+        .year {
+            background: #161625;
+            padding: 8px 18px;
+            border-radius: 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            backdrop-filter: blur(6px);
+        }
+        .card-body {
+            padding: 28px 22px 18px 22px;
+            flex-grow: 1;
+        }
+        .card-title {
+            font-weight: 900;
+            margin-bottom: 14px;
+            color: #FFFFFF;
+            font-size: 1.35rem;
+            line-height: 1.5;
+        }
+        .card-info {
+            color: var(--light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .card-footer {
+            display: flex;
+            gap:16px;
+            padding: 12px 22px 22px 22px;
+            margin-top: auto;
+            min-height: 80px;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            transform: translateX(18px);
+        }
+        .btn {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-weight: 900;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(176,196,222,0.1);
+            background: var(--gradient-accent);
+            color: #FFFFFF;
+            text-decoration: none;
+            min-height: 50px;
+            margin-bottom: 0;
+            border: 2px solid var(--secondary);
+        }
+        .btn-preview {
+            background: var(--gradient-accent);
+            color: #FFFFFF;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 4px 16px rgba(176,196,222,0.12);
+        }
+        .btn-download {
+            background: linear-gradient(135deg, var(--success), var(--primary));
+            color: #FFFFFF;
+            box-shadow: 0 4px 24px var(--success);
+            border: 2px solid var(--success);
+            flex: 1;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 24px var(--secondary);
+            background: var(--accent);
+            color: #1A1A2E;
+            border-color: var(--accent);
+        }
+
+        /* تنسيقات النافذة المنبثقة (المودال) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vh;
+            height: 100vh;
+            background: var(--modal-bg);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 1500px;
+            max-height: 98vh;
+            overflow: hidden;
+            box-shadow: 0 32px 80px var(--primary);
+            position: relative;
+            border: 1px solid #2B2B48;
+            display: flex;
+            flex-direction: column;
+            top: 0;
+            height: 90vh;
+        }
+        .modal-header {
+            background: var(--gradient);
+            color: #FFFFFF;
+            padding: 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .modal-title {
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+        .close-btn {
+            background: #161625;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--primary);
+        }
+        .close-btn:hover {
+            background: #2B2B48;
+            transform: rotate(90deg) scale(1.1);
+            color: var(--accent);
+        }
+        .modal-body {
+            flex-grow: 1;
+            padding: 0;
+        }
+        .pdf-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* شريط التنقل السفلي الاحترافي */
+        .professional-nav {
+            background: #161625;
+            box-shadow: 0 -8px 32px rgba(89, 124, 235, 0.25);
+            border-top: 1px solid #2B2B48;
+            border-radius: 0;
+            padding: 0.5rem 0 0.7rem 0;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: none;
+            z-index: 100;
+            height: 70px;
+        }
+        .nav-group-title {
+            display: none;
+        }
+        .nav-group {
+            display: flex;
+            flex-direction: row;
+            gap: 0;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            background: none;
+            color: var(--light);
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: none;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            height: 60px;
+            margin: 0 2px;
+            position: relative;
+            min-width: 60px;
+        }
+        .nav-btn i {
+            font-size: 1.6rem;
+            margin-bottom: 2px;
+            transition: var(--transition);
+        }
+        .nav-btn.active, .nav-btn:hover {
+            color: var(--primary);
+            background: rgba(89, 124, 235, 0.1);
+        }
+        .nav-btn.active i, .nav-btn:hover i {
+            color: var(--accent);
+            transform: scale(1.15);
+        }
+
+        /* تنسيقات الشريط الجانبي (Sidebar) */
+        .sidebar-wrapper {
+            width: 100%;
+            padding-right: 0;
+            padding-left: 0;
+            min-width: 280px;
+            max-width: 350px;
+            transform: translateX(80px);
+        }
+        .sidebar {
+            position: sticky;
+            top: 1.5rem;
+            width: 100%;
+            margin-bottom: 1.2rem;
+            border-radius: 18px;
+            background: var(--card-bg);
+            box-shadow: 0 8px 32px rgba(34,34,59,0.1);
+            padding: 2rem 1.2rem 1.2rem 1.2rem;
+            z-index: 50;
+            border: 1px solid rgba(34,34,59,0.08);
+        }
+        .sidebar-title {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sidebar-list {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-item {
+            padding: 14px 10px;
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 900;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: var(--transition);
+            background: none;
+            border-radius: 12px;
+            margin-bottom: 4px;
+        }
+        .sidebar-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .sidebar-item:hover, .sidebar-item:focus {
+            color: var(--accent);
+            background: rgba(255,107,107,0.08);
+            outline: none;
+        }
+        .sidebar .btn {
+            width: 100%;
+            margin-bottom: 12px;
+            box-shadow: none;
+            background: var(--primary-dark);
+            color: #FFFFFF;
+        }
+        .sidebar .btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* تنسيقات أزرار الشعب أعلى الهيدر */
+        .top-branches-nav {
+            display: flex;
+            flex-direction: row;
+            gap: 18px;
+            background: linear-gradient(90deg, #161625 0%, #22223B 100%);
+            margin: 12px auto 0 auto;
+            padding: 10px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(176,196,222,0.1);
+            max-width: 1200px;
+            width: 95%;
+            overflow-x: auto;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+        .branch-btn {
+            background: none;
+            color: var(--primary);
+            border: none;
+            border-radius: 14px;
+            padding: 10px 18px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            box-shadow: none;
+            transition: background 0.3s, color 0.3s;
+            margin-bottom: 0;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        @media (max-width: 700px) {
+            .top-branches-nav {
+                gap: 10px;
+                padding: 8px 0;
+            }
+            .branch-btn {
+                font-size: 0.95rem;
+                padding: 8px 10px;
+            }
+        }
+
+        /* تصميم متجاوب (Responsive Design) */
+        @media (min-width: 900px) {
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+            .main-layout {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                width: 100%;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 1.5rem;
+            }
+            .content-area {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+            .sidebar-wrapper {
+                display: block;
+            }
+        }
+
+        @media (max-width: 899px) {
+            .sidebar-wrapper {
+                display: none;
+            }
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            .filter-row {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                gap: 20px;
+                justify-content: flex-start;
+                align-items: center;
+                overflow-x: auto;
+                padding-left: 10px;
+                scrollbar-width: thin;
+            }
+            .filter-group {
+                flex: 0 0 auto;
+                min-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1.5rem 0.8rem 1rem 0.8rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .header-subtitle {
+                font-size: 1rem;
+            }
+            .filters {
+                background: var(--card-bg);
+                padding: 1.8rem 1.5rem;
+                margin: 1rem auto;
+                border-radius: 24px;
+                box-shadow: var(--card-shadow);
+                border: 1px solid #2B2B48;
+                width: 100%;
+                max-width: 1100px;
+            }
+            .filter-title {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+            }
+            select {
+                padding: 14px 18px;
+                font-size: 1rem;
+            }
+            .cards-container {
+                padding: 0 0.8rem 1rem;
+                gap: 20px;
+            }
+            .card-header {
+                padding: 18px;
+            }
+            .subject {
+                font-size: 1.2rem;
+            }
+            .year {
+                padding: 6px 14px;
+                font-size: 0.9rem;
+            }
+            .card-body {
+                padding: 20px 18px 14px 18px;
+            }
+            .card-title {
+                font-size: 1.1rem;
+            }
+            .card-info {
+                font-size: 0.95rem;
+                margin-bottom: 16px;
+            }
+            .card-footer {
+                padding: 0 18px 18px;
+                gap: 10px;
+            }
+            .btn {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+                min-height: 40px;
+            }
+            .professional-nav {
+                height: 60px;
+            }
+            .nav-btn {
+                min-width: unset;
+                width: 100%;
+                height: 50px;
+                font-size: 0.75rem;
+            }
+            .nav-btn i {
+                font-size: 1.3rem;
+            }
+            .modal-content {
+                width: 98%;
+                max-height: 98vh;
+            }
+            .modal-header {
+                padding: 18px 24px;
+            }
+            .modal-title {
+                font-size: 1.2rem;
+            }
+            .close-btn {
+                width: 38px;
+                height: 38px;
+            }
+            .floating-btn {
+                bottom: 80px;
+                left: 20px;
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            .card-footer {
+                padding: 0 12px 12px;
+                gap: 8px;
+            }
+            .btn {
+                padding: 10px 8px;
+                font-size: 0.9rem;
+                min-height: 40px;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-16px); }
+            100% { transform: translateY(0px); }
+        }
+        .fade-in {
+            animation: fadeIn 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: #6b7bbd;
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(34,34,59,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 28px;
+            color: #B0C4DE;
+            opacity: 0.8;
+        }
+        .empty-state h3 {
+            font-size: 2rem;
+            margin-bottom: 18px;
+            color: var(--primary);
+            font-weight: 900;
+        }
+        .empty-state p {
+            font-size: 1.15rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: var(--light);
+        }
+
+        /* زر عائم */
+        .floating-btn {
+            position: fixed;
+            bottom: 110px;
+            left: 32px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 12px 32px rgba(255,107,107,0.18);
+            z-index: 99;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .floating-btn:hover {
+            transform: translateY(-7px) rotate(12deg) scale(1.08);
+            box-shadow: 0 18px 40px rgba(255,107,107,0.22);
+        }
+
+        /* إضافة تنسيقات للأيقونات الاجتماعية */
+        .social-icon {
+            background: linear-gradient(135deg, #597CEB 0%, #FF6B6B 100%);
+            color: #1A1A2E;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 4px 16px rgba(176,196,222,0.18);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+        }
+        .social-icon:hover {
+            background: linear-gradient(135deg, #FF6B6B 0%, #6BFF6B 100%);
+            color: #597CEB;
+            transform: scale(1.12) rotate(-8deg);
+            box-shadow: 0 8px 32px var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-main">
+                <span class="header-icon">📚</span>
+                <div class="header-title-group">
+                    <h1>MasterExam</h1>
+                    <div class="header-subtitle">استعد للامتحان بكل ثقة وتميز</div>
+                </div>
+            </div>
+            <div class="header-ticker">
+                <div class="ticker-text">نص تجريبي متحرك بتنسيق عصري واحترافي</div>
+            </div>
+        </div>
+        <nav class="top-branches-nav">
+            <button class="branch-btn" data-branch-key="science"><i class="fas fa-flask"></i> علوم تجريبية</button>
+            <button class="branch-btn" data-branch-key="maths"><i class="fas fa-square-root-alt"></i> رياضيات</button>
+            <button class="branch-btn" data-branch-key="tech"><i class="fas fa-cogs"></i> تقني رياضي</button>
+            <button class="branch-btn" data-branch-key="eco"><i class="fas fa-chart-line"></i> تسيير واقتصاد</button>
+            <button class="branch-btn" data-branch-key="literature"><i class="fas fa-feather-alt"></i> آداب وفلسفة</button>
+            <button class="branch-btn" data-branch-key="languages"><i class="fas fa-language"></i> لغات أجنبية</button>
+        </nav>
+        <div class="header-wave"></div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar-wrapper">
+            <div class="sidebar" id="sidebar">
+                </div>
+        </aside>
+
+        <div class="content-area">
+            <section class="filters">
+                <h2 class="filter-title"><i class="fas fa-sliders-h"></i> تصفية المواضيع</h2>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="subject"><i class="fas fa-book"></i> المادة الدراسية</label>
+                        <select id="subject">
+                            <option value="all">جميع المواد</option>
+                            <option value="math">الرياضيات</option>
+                            <option value="physics">الفيزياء</option>
+                            <option value="chemistry">الكيمياء</option>
+                            <option value="biology">علوم الطبيعة والحياة</option>
+                            <option value="philosophy">الفلسفة</option>
+                            <option value="history">التاريخ والجغرافيا</option>
+                            <option value="english">اللغة الإنجليزية</option>
+                            <option value="french">اللغة الفرنسية</option>
+                            <option value="arabic">اللغة العربية</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="year"><i class="fas fa-calendar-alt"></i> سنة الامتحان</label>
+                        <select id="year">
+                            <option value="all">جميع السنوات</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="branch"><i class="fas fa-users"></i> الشعبة</label>
+                        <select id="branch">
+                            <option value="all">جميع الشعب</option>
+                            <option value="science">علوم تجريبية</option>
+                            <option value="maths">رياضيات</option>
+                            <option value="tech">تقني رياضي</option>
+                            <option value="eco">تسيير واقتصاد</option>
+                            <option value="literature">آداب وفلسفة</option>
+                            <option value="languages">لغات أجنبية</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <main class="cards-container" id="cardsContainer">
+                </main>
+        </div>
+    </div>
+
+    <div class="modal" id="pdfModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">معاينة موضوع البكالوريا</div>
+                <div class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <iframe class="pdf-frame" id="pdfFrame" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-btn">
+        <i class="fas fa-search"></i>
+    </div>
+
+    <nav class="bottom-nav social-nav" style="background:#161625; box-shadow:0 -8px 32px rgba(89, 124, 235, 0.25); border-top:1px solid #2B2B48; height:80px; display:flex; align-items:center; justify-content:center; position:fixed; left:0; bottom:0; width:100%; z-index:100; flex-direction:column;">
+        <div style="display:flex; gap:32px;">
+            <a href="https://facebook.com" target="_blank" class="social-icon" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank" class="social-icon" title="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank" class="social-icon" title="انستغرام"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com" target="_blank" class="social-icon" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="mailto:info@masterexam.com" class="social-icon" title="البريد الإلكتروني"><i class="fas fa-envelope"></i></a>
+            <a href="https://t.me/masterexam" target="_blank" class="social-icon" title="تليجرام"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+        <div style="color:var(--light); font-size:0.95rem; margin-top:2px; text-align:center; font-weight:700;">
+            جميع الحقوق محفوظة &copy; 2025 - مصدر المواضيع: وزارة التربية الوطنية الجزائرية
+        </div>
+    </nav>
+
+    <script>
+        // بيانات المواضيع (عينة)
+        const topicsData = [
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2015",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1X6r5fsimFNHZPPuFFWqVVip46tLokAz7/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1X6r5fsimFNHZPPuFFWqVVip46tLokAz7"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2016",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1sQdHjytCaFXEno-thpJY04hDH1jiZW7F/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1sQdHjytCaFXEno-thpJY04hDH1jiZW7F"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2017",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1mMRxqtKd4JD3YgsTn49q68k_ItnSy9XF/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1mMRxqtKd4JD3YgsTn49q68k_ItnSy9XF"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2017",
+    "session": "إعادة",
+    "preview": "https://drive.google.com/file/d/12duYSgm_QO1QyL6WJMdNqWMTTv-6sMt0/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=12duYSgm_QO1QyL6WJMdNqWMTTv-6sMt0"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2018",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1fYhaM4tQ56cMqZtkjlPhGTu7pRJwRAlA/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1fYhaM4tQ56cMqZtkjlPhGTu7pRJwRAlA"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2019",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1dbRyKlGXW0Qj1mnJENUIVFCCMoCNybo1/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1dbRyKlGXW0Qj1mnJENUIVFCCMoCNybo1"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2020",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1oDu86SgWAzZx3aUKUziu31sW1q62oz7W/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1oDu86SgWAzZx3aUKUziu31sW1q62oz7W"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2021",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1HoA0GVxM55BGnQbLTKapShJye8yaT_bC/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1HoA0GVxM55BGnQbLTKapShJye8yaT_bC"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2022",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1-gIzRCy4eS2q7V5Tmd48DzXLB3749Hrf/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1-gIzRCy4eS2q7V5Tmd48DzXLB3749Hrf"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2023",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/19xq7kMGCIkVDK3JyEl135dQTyK0VwJQP/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=19xq7kMGCIkVDK3JyEl135dQTyK0VwJQP"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2024",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1og9UBYcedFWbMdh5R1xZxGF-DeaV35ee/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1og9UBYcedFWbMdh5R1xZxGF-DeaV35ee"
+  },
+  {
+    "branch": "آداب وفلسفة",
+    "subject": "اللغة العربية",
+    "year": "2025",
+    "session": "عادية",
+    "preview": "https://drive.google.com/file/d/1IpBjb09A1NnylF5a_ADFlXscjS7CvO24/view?usp=drive_link",
+    "download": "https://drive.google.com/uc?export=download&id=1IpBjb09A1NnylF5a_ADFlXscjS7CvO24"
+  }
+        ];
+
+        // عناصر DOM
+        const cardsContainer = document.getElementById('cardsContainer');
+        const subjectFilter = document.getElementById('subject');
+        const yearFilter = document.getElementById('year');
+        const branchFilter = document.getElementById('branch');
+        const pdfModal = document.getElementById('pdfModal');
+        const pdfFrame = document.getElementById('pdfFrame');
+        const closeModal = document.getElementById('closeModal');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sidebar = document.getElementById('sidebar');
+
+        // الوظيفة لإنشاء بطاقة الموضوع HTML
+        function generateTopicCard(topic) {
+            return `
+                <div class="card fade-in" data-subject="${getSubjectKey(topic.subject)}" data-year="${topic.year}" data-branch="${getBranchKey(topic.branch)}">
+                    <div class="card-header">
+                        <div class="subject">${topic.subject}</div>
+                        <div class="year">${topic.year}</div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${topic.subject} - ${topic.year} (${topic.session})</h3>
+                        <p class="card-info">موضوع بكالوريا في مادة ${topic.subject} لشعبة ${topic.branch} سنة ${topic.year} دورة ${topic.session}.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-preview" onclick="handlePreviewClick('${topic.preview}')">
+                            <i class="fas fa-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-download" onclick="downloadPdf('${topic.download}')">
+                            <i class="fas fa-download"></i> تحميل
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // وظيفة مساعدة لتحويل اسم المادة إلى مفتاح
+        function getSubjectKey(subjectName) {
+            const subjectMap = {
+                "الرياضيات": "math",
+                "الفيزياء": "physics",
+                "الكيمياء": "chemistry",
+                "علوم الطبيعة والحياة": "biology",
+                "الفلسفة": "philosophy",
+                "التاريخ والجغرافيا": "history",
+                "اللغة الإنجليزية": "english",
+                "اللغة الفرنسية": "french",
+                "اللغة العربية": "arabic",
+                "التسيير المحاسبي والمالي": "accounting",
+                "الاقتصاد والمناجمنت": "economy",
+                "القانون": "law",
+                "هندسة مدنية": "civil",
+                "هندسة كهربائية": "electrical",
+                "هندسة ميكانيكية": "mechanical",
+                "هندسة طرائق": "process",
+                "التربية الإسلامية": "islamic"
+            };
+            return subjectMap[subjectName] || '';
+        }
+
+        // وظيفة مساعدة لتحويل اسم الشعبة إلى مفتاح
+        function getBranchKey(branchName) {
+            const branchMap = {
+                "علوم تجريبية": "science",
+                "رياضيات": "maths",
+                "تقني رياضي": "tech",
+                "تسيير واقتصاد": "eco",
+                "آداب وفلسفة": "literature",
+                "لغات أجنبية": "languages"
+            };
+            return branchMap[branchName] || '';
+        }
+
+        // الوظيفة لعرض جميع المواضيع
+        function renderTopics(topics) {
+            cardsContainer.innerHTML = '';
+            if (topics.length === 0) {
+                cardsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-search"></i>
+                        <h3>لا توجد مواضيع متاحة</h3>
+                        <p>لم يتم العثور على مواضيع تطابق معايير التصفية المحددة، حاول تغيير الفلتر.</p>
+                    </div>
+                `;
+                return;
+            }
+            topics.forEach(topic => {
+                const cardHTML = generateTopicCard(topic);
+                cardsContainer.innerHTML += cardHTML;
+            });
+
+            // إضافة تأثير التلاشي عند التحميل
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.classList.add('fade-in');
+            });
+        }
+
+        // الوظيفة لتصفية المواضيع بناءً على الاختيارات
+        function filterTopics(branchKey = null) {
+            const selectedSubject = subjectFilter.value;
+            const selectedYear = yearFilter.value;
+            let selectedBranch = branchFilter.value;
+
+            if (branchKey) {
+                selectedBranch = branchKey;
+            }
+
+            let filteredTopics = topicsData.filter(topic => {
+                const topicBranchKey = getBranchKey(topic.branch);
+                const topicSubjectKey = getSubjectKey(topic.subject);
+
+                const matchesBranch = (selectedBranch === 'all' || topicBranchKey === selectedBranch);
+                const matchesSubject = (selectedSubject === 'all' || topicSubjectKey === selectedSubject);
+                const matchesYear = (selectedYear === 'all' || topic.year === selectedYear);
+
+                return matchesBranch && matchesSubject && matchesYear;
+            });
+
+            renderTopics(filteredTopics);
+        }
+
+        // فتح ملف PDF في نافذة منبثقة بشكل احترافي (Google Drive)
+        function openPdfModal(pdfUrl) {
+            let embedUrl = pdfUrl;
+            if (pdfUrl.includes('drive.google.com/file/d/')) {
+                const fileIdMatch = pdfUrl.match(/\/d\/(.*?)\//);
+                if (fileIdMatch && fileIdMatch[1]) {
+                    embedUrl = `https://drive.google.com/file/d/${fileIdMatch[1]}/preview`;
+                }
+            }
+            pdfFrame.src = embedUrl;
+            pdfModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق النافذة المنبثقة
+        function closePdfModal() {
+            pdfModal.style.display = 'none';
+            pdfFrame.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // تحميل ملف PDF
+        function downloadPdf(pdfUrl) {
+            window.open(pdfUrl, '_blank');
+        }
+
+        // المستمعين للأحداث
+        subjectFilter.addEventListener('change', () => filterTopics());
+        yearFilter.addEventListener('change', () => filterTopics());
+        branchFilter.addEventListener('change', () => filterTopics());
+        closeModal.addEventListener('click', closePdfModal);
+
+        // إغلاق المودال عند النقر خارج المحتوى
+        pdfModal.addEventListener('click', (e) => {
+            if (e.target === pdfModal) {
+                closePdfModal();
+            }
+        });
+
+        // قائمة المواد مع الأيقونات
+        const subjectsList = [
+            { name: "اللغة العربية", key: "arabic", icon: "fa-language" },
+            { name: "الرياضيات", key: "math", icon: "fa-square-root-alt" },
+            { name: "علوم الطبيعة والحياة", key: "biology", icon: "fa-leaf" },
+            { name: "العلوم الفيزيائية", key: "physics", icon: "fa-atom" },
+            { name: "التربية الإسلامية", key: "islamic", icon: "fa-mosque" },
+            { name: "التسيير المحاسبي والمالي", key: "accounting", icon: "fa-calculator" },
+            { name: "الاقتصاد والمناجمنت", key: "economy", icon: "fa-chart-line" },
+            { name: "القانون", key: "law", icon: "fa-balance-scale" },
+            { name: "اللغة الفرنسية", key: "french", icon: "fa-flag" },
+            { name: "اللغة الإنجليزية", key: "english", icon: "fa-flag-usa" },
+            { name: "اللغة الألمانية", key: "german", icon: "fa-flag" },
+            { name: "اللغة الإيطالية", key: "italian", icon: "fa-flag" },
+            { name: "اللغة الإسبانية", key: "spanish", icon: "fa-flag" },
+            { name: "هندسة مدنية", key: "civil", icon: "fa-building" },
+            { name: "هندسة كهربائية", key: "electrical", icon: "fa-bolt" },
+            { name: "هندسة ميكانيكية", key: "mechanical", icon: "fa-cogs" },
+            { name: "هندسة طرائق", key: "process", icon: "fa-project-diagram" },
+            { name: "اللغة الأمازيغية", key: "amazigh", icon: "fa-language" }
+        ];
+
+        // وظيفة لرسم قائمة المواد في الشريط الجانبي
+        function renderSubjectsSidebar() {
+            sidebarState = { step: 'subjects', branch: null, subject: null };
+            sidebar.innerHTML = `
+                <h3 class="sidebar-title"><i class="fas fa-book"></i> المواد</h3>
+                <ul class="sidebar-list">
+                    ${subjectsList.map(s => `
+                        <li class="sidebar-item" data-subject="${s.key}" tabindex="0">
+                            <i class="fas ${s.icon}" style="margin-left:10px; color:var(--primary); font-size:1.3em;"></i>
+                            ${s.name}
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            // إضافة مستمعي الأحداث للعناصر
+            sidebar.querySelectorAll('.sidebar-item').forEach(item => {
+                item.onclick = () => {
+                    const subjectKey = item.getAttribute('data-subject');
+                    subjectFilter.value = subjectKey;
+                    filterTopics();
+                };
+            });
+        }
+
+        // عند تحميل الصفحة، عرض المواد في الشريط الجانبي بدلاً من الشعب
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSubjectsSidebar();
+            filterTopics();
+        });
+
+        function handlePreviewClick(previewUrl) {
+            openPdfModal(previewUrl);
+        }
+
+        // إضافة منطق تفعيل الفلترة عند اختيار شعبة من الأعلى
+        const branchBtns = document.querySelectorAll('.branch-btn');
+        branchBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                branchBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const branchKey = btn.getAttribute('data-branch-key');
+                branchFilter.value = branchKey;
+                filterTopics(branchKey);
+            });
+        });
+
+        // تفعيل زر البحث العائم
+        document.querySelector('.floating-btn').addEventListener('click', function() {
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = 'ابحث عن موضوع أو مادة...';
+            searchInput.style.position = 'fixed';
+            searchInput.style.bottom = '180px';
+            searchInput.style.left = '32px';
+            searchInput.style.width = '260px';
+            searchInput.style.height = '48px';
+            searchInput.style.borderRadius = '18px';
+            searchInput.style.border = '2px solid var(--secondary)';
+            searchInput.style.background = 'var(--nav-bg)';
+            searchInput.style.color = '#fff';
+            searchInput.style.fontSize = '1.1rem';
+            searchInput.style.padding = '0 18px';
+            searchInput.style.zIndex = '999';
+            searchInput.style.boxShadow = '0 4px 24px var(--secondary)';
+            searchInput.style.fontWeight = '900';
+            searchInput.style.outline = 'none';
+            searchInput.style.transition = 'all 0.3s cubic-bezier(0.23, 1, 0.32, 1)';
+            document.body.appendChild(searchInput);
+            searchInput.focus();
+            // عند الضغط على Enter يتم البحث في العناوين
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const query = searchInput.value.trim();
+                    if (query.length > 0) {
+                        const results = topicsData.filter(topic => topic.subject.includes(query) || topic.branch.includes(query) || topic.year.includes(query));
+                        renderTopics(results);
+                        searchInput.remove();
+                    }
+                }
+                // إغلاق البحث عند الضغط على Escape
+                if (e.key === 'Escape') {
+                    searchInput.remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
